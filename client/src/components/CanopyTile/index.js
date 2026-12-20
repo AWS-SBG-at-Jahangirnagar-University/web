@@ -1,0 +1,1 @@
+export { CanopyTile } from './CanopyTile';

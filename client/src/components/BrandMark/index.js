@@ -1,0 +1,1 @@
+export { AwsWordmark } from './AwsWordmark';
