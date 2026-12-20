@@ -244,6 +244,17 @@ export function Contact() {
                       <span className="font-mono text-[12px] text-muted" aria-hidden="true">↗</span>
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href={links.ju}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[15px] text-ivory/90 transition-colors hover:text-canopy-cyan"
+                    >
+                      <span>Jahangirnagar University</span>
+                      <span className="font-mono text-[12px] text-muted" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>

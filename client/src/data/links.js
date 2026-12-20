@@ -7,6 +7,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/company/awssbgju',
   facebook: 'https://www.facebook.com/AWSsbgJU',
   github: 'https://github.com/AWS-SBG-at-Jahangirnagar-University/',
+  ju: 'https://juniv.edu/',
   skillBuilder: 'https://skillbuilder.aws/',
   builderCenter: 'https://builder.aws.com/',
   aws: 'https://aws.amazon.com/',
@@ -40,6 +41,7 @@ export const footerColumns = {
     { label: 'AWS Builder Center', href: links.builderCenter },
     { label: 'AWS Official', href: links.aws },
     { label: 'GitHub Org', href: links.github },
+    { label: 'Jahangirnagar University', href: links.ju },
   ],
   document: [{ label: 'Constitution', to: '/constitution' }],
 };
