@@ -26,7 +26,8 @@ const joinSchema = z.object({
     .max(2000),
   consent: z.literal(true, {
     errorMap: () => ({
-      message: 'Please agree to be contacted about AWS SBG JU sessions and updates.',
+      message:
+        'Please agree to be contacted about AWS Student Builder Group at Jahangirnagar University sessions and updates.',
     }),
   }),
 });

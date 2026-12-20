@@ -1,9 +1,9 @@
-import { useCallback, useRef, useState } from 'react';
 import { Button } from '../../components/Button';
 import { CanopyTile } from '../../components/CanopyTile';
 import { Reveal } from '../../components/Reveal';
 import { SectionHeading } from '../../components/SectionHeading';
 import { Seo } from '../../components/Seo';
+import { CanopyField } from './CanopyField';
 import {
   brandCopy,
   globalCommunityCopy,
@@ -11,184 +11,9 @@ import {
   welcomeParagraphs,
   whatWeDo,
 } from '../../data/content';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { cn } from '../../lib/cn';
 
-const FIELD_TILES = [
-  { id: 't6', svg: 6, x: 18, y: 20, size: 78, rotate: -3 },
-  { id: 't1', svg: 1, x: 54, y: 14, size: 72, rotate: 2 },
-  { id: 't2', svg: 2, x: 76, y: 36, size: 68, rotate: -2 },
-  { id: 't4', svg: 4, x: 38, y: 46, size: 82, rotate: 1 },
-  { id: 't8', svg: 8, x: 14, y: 66, size: 68, rotate: 3 },
-  { id: 't3', svg: 3, x: 64, y: 68, size: 74, rotate: -3 },
-  { id: 't7', svg: 7, x: 44, y: 78, size: 58, rotate: 2 },
-];
-
-const MOBILE_TILES = [6, 1, 2];
-
-function CanopyTileField() {
-  const reducedMotion = useReducedMotion();
-  const fieldRef = useRef(null);
-  const dragState = useRef(null);
-  const [offsets, setOffsets] = useState({});
-  const [draggingId, setDraggingId] = useState(null);
-
-  const updateOffset = useCallback((id, next) => {
-    setOffsets((prev) => ({
-      ...prev,
-      [id]: next,
-    }));
-  }, []);
-
-  const handlePointerDown = (event, tile) => {
-    if (reducedMotion || !fieldRef.current) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    const current = offsets[tile.id] || { dx: 0, dy: 0 };
-    dragState.current = {
-      id: tile.id,
-      startX: event.clientX,
-      startY: event.clientY,
-      originX: current.dx,
-      originY: current.dy,
-    };
-    setDraggingId(tile.id);
-  };
-
-  const handlePointerMove = (event) => {
-    const active = dragState.current;
-    if (!active || !fieldRef.current) return;
-    const rect = fieldRef.current.getBoundingClientRect();
-    const maxShiftX = Math.max(80, rect.width * 0.28);
-    const maxShiftY = Math.max(80, rect.height * 0.28);
-
-    const dx = Math.max(-maxShiftX, Math.min(maxShiftX, active.originX + (event.clientX - active.startX)));
-    const dy = Math.max(-maxShiftY, Math.min(maxShiftY, active.originY + (event.clientY - active.startY)));
-    updateOffset(active.id, { dx, dy });
-  };
-
-  const handlePointerUp = (event) => {
-    const active = dragState.current;
-    if (!active) return;
-    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    const settledId = active.id;
-    dragState.current = null;
-    setDraggingId(null);
-    // Calm damped settle back to anchor position
-    updateOffset(settledId, { dx: 0, dy: 0 });
-  };
-
-  const handleKeyDown = (event, tile) => {
-    if (reducedMotion) return;
-    const step = 12;
-    const current = offsets[tile.id] || { dx: 0, dy: 0 };
-
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      updateOffset(tile.id, { dx: Math.max(-64, current.dx - step), dy: current.dy });
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      updateOffset(tile.id, { dx: Math.min(64, current.dx + step), dy: current.dy });
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      updateOffset(tile.id, { dx: current.dx, dy: Math.max(-64, current.dy - step) });
-    } else if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      updateOffset(tile.id, { dx: current.dx, dy: Math.min(64, current.dy + step) });
-    } else if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      updateOffset(tile.id, { dx: 0, dy: 0 });
-    }
-  };
-
-  return (
-    <div className="relative flex flex-col border border-line bg-forest">
-      {/* Top rule strip */}
-      <div className="flex items-center justify-between border-b border-line-soft px-4 py-2.5">
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-          <span className="h-1.5 w-1.5 bg-canopy-cyan" aria-hidden="true" />
-          Canopy Field
-        </span>
-        <span className="hidden font-mono text-[11px] tracking-[0.06em] text-muted md:inline">
-          drag · release · settle
-        </span>
-        <span className="font-mono text-[11px] text-muted md:hidden">03 motifs</span>
-      </div>
-
-      {/* Mobile static 3-tile row */}
-      <div className="flex items-center justify-center gap-4 px-5 py-10 canopy-grid-subtle md:hidden">
-        {MOBILE_TILES.map((svgIndex) => (
-          <CanopyTile key={svgIndex} index={svgIndex} size={76} />
-        ))}
-      </div>
-
-      {/* Desktop interactive draggable tile field */}
-      <div
-        ref={fieldRef}
-        className="relative hidden h-[400px] w-full overflow-hidden canopy-grid-subtle md:block lg:h-[440px]"
-        aria-label="Interactive Cloud Canopy tile field. Drag tiles or use arrow keys to nudge and press Enter to settle."
-      >
-        {/* Crosshair center rules */}
-        <span
-          className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line/70"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-line/70"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 border border-canopy-green/60 bg-forest"
-          aria-hidden="true"
-        />
-
-        {FIELD_TILES.map((tile) => {
-          const offset = offsets[tile.id] || { dx: 0, dy: 0 };
-          const isDragging = draggingId === tile.id;
-
-          return (
-            <button
-              key={tile.id}
-              type="button"
-              onPointerDown={(e) => handlePointerDown(e, tile)}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              onKeyDown={(e) => handleKeyDown(e, tile)}
-              aria-label={`Canopy motif tile ${tile.svg}. Drag or use arrow keys to move, Enter to settle.`}
-              className={cn(
-                'absolute -translate-x-1/2 -translate-y-1/2 touch-none rounded-sharp focus-visible:outline-offset-4',
-                isDragging ? 'z-30 cursor-grabbing' : 'z-10 cursor-grab hover:z-20'
-              )}
-              style={{
-                left: `${tile.x}%`,
-                top: `${tile.y}%`,
-                transform: `translate(calc(-50% + ${offset.dx}px), calc(-50% + ${offset.dy}px)) rotate(${
-                  isDragging ? 0 : tile.rotate
-                }deg)`,
-                transition:
-                  isDragging || reducedMotion
-                    ? 'none'
-                    : 'transform 620ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            >
-              <CanopyTile index={tile.svg} size={tile.size} />
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Bottom coordinate caption */}
-      <div className="flex items-center justify-between border-t border-line-soft px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-        <span>JU · Savar, Dhaka</span>
-        <span>23.8825° N · 90.2671° E</span>
-      </div>
-    </div>
-  );
-}
-
-export function Home() {
+export function Home({ preloaderDone = true }) {
   return (
     <>
       <Seo path="/" description={brandCopy.supportingLine} />
@@ -223,7 +48,7 @@ export function Home() {
             </div>
 
             <div className="lg:col-span-5">
-              <CanopyTileField />
+              <CanopyField active={preloaderDone} />
             </div>
           </div>
         </div>

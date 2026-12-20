@@ -27,7 +27,7 @@ export function About() {
             <div className="lg:col-span-9">
               <SectionHeading
                 as="h1"
-                kicker="About · AWS SBG JU"
+                kicker="About · AWS Student Builder Group at Jahangirnagar University"
                 title="A student-led cloud community at Jahangirnagar University."
                 description={brandCopy.supportingLine}
                 dotColor="green"

@@ -82,7 +82,8 @@ function validateJoin(values) {
     errors.whyJoin = 'Share a sentence or two about why you want to join.';
   }
   if (!values.consent) {
-    errors.consent = 'Please agree to be contacted about AWS SBG JU sessions and updates.';
+    errors.consent =
+      'Please agree to be contacted about AWS Student Builder Group at Jahangirnagar University sessions and updates.';
   }
   return errors;
 }
@@ -156,7 +157,7 @@ export function Join() {
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
             as="h1"
-            kicker="Membership · AWS SBG JU"
+            kicker="Membership · AWS Student Builder Group at Jahangirnagar University"
             title="Join the group."
             description="Curious is enough."
             dotColor="orange"
@@ -376,7 +377,7 @@ export function Join() {
 
                     <FormField
                       id="join-why"
-                      label="Why join AWS SBG JU?"
+                      label="Why join AWS Student Builder Group at Jahangirnagar University?"
                       type="textarea"
                       rows={4}
                       required
@@ -392,7 +393,7 @@ export function Join() {
                       onChange={handleChange('consent')}
                       error={errors.consent}
                     >
-                      I agree to be contacted by AWS SBG JU about build sessions, workshops, and community updates.
+                      I agree to be contacted by AWS Student Builder Group at Jahangirnagar University about build sessions, workshops, and community updates.
                     </ConsentCheckbox>
 
                     <div className="flex flex-wrap items-center gap-4 pt-2">

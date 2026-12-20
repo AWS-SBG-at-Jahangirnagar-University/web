@@ -71,14 +71,14 @@ function AppShell() {
 
       <main id="main-content" className="flex-1 pt-16 min-[960px]:pt-[72px]">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home preloaderDone={!showPreloader} />} />
           <Route path="/events" element={<Events />} />
           <Route path="/team" element={<Team />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/join" element={<Join />} />
           <Route path="/constitution" element={<Constitution />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<Home preloaderDone={!showPreloader} />} />
         </Routes>
       </main>
 

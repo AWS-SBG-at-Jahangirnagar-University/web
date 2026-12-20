@@ -14,7 +14,7 @@ export const submitJoin = async (req, res, next) => {
     } = req.validatedBody;
 
     const mailText = [
-      'New Member Application — AWS SBG JU Website',
+      'New Member Application — AWS Student Builder Group at Jahangirnagar University Website',
       '-------------------------------------------',
       `Name: ${name}`,
       `Email: ${email}`,
@@ -24,13 +24,13 @@ export const submitJoin = async (req, res, next) => {
       `Interests: ${interests.join(', ')}`,
       `Experience Level: ${experienceLevel}`,
       '',
-      'Why join AWS SBG JU:',
+      'Why join AWS Student Builder Group at Jahangirnagar University:',
       whyJoin,
     ].join('\n');
 
     const result = await sendNotificationMail({
       category: 'join',
-      subject: `[AWS SBG JU Join] Application from ${name} (${department})`,
+      subject: `[AWS Student Builder Group at Jahangirnagar University Join] Application from ${name} (${department})`,
       replyTo: `${name} <${email}>`,
       text: mailText,
       payload: { name, email, studentId, department, year, interests, experienceLevel },

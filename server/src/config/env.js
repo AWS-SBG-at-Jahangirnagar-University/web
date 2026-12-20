@@ -19,7 +19,10 @@ export const env = {
     pass: process.env.SMTP_PASS || '',
   },
   mail: {
-    from: (process.env.MAIL_FROM || 'AWS SBG JU <awssbgju@gmail.com>').trim(),
+    from: (
+      process.env.MAIL_FROM ||
+      'AWS Student Builder Group at Jahangirnagar University <awssbgju@gmail.com>'
+    ).trim(),
     to: (process.env.MAIL_TO || 'awssbgju@gmail.com').trim(),
   },
 };

@@ -1,6 +1,6 @@
 export const brandCopy = {
   fullName: 'AWS Student Builder Group at Jahangirnagar University',
-  shortName: 'AWS SBG JU',
+  shortName: 'AWS Student Builder Group at Jahangirnagar University',
   kicker: 'AWS Student Builder Group · Jahangirnagar University',
   tagline: 'Where Nature Meets the Cloud.',
   supportingLine:

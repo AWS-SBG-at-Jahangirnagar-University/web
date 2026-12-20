@@ -21,7 +21,7 @@ export function Team() {
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
             as="h1"
-            kicker="People · AWS SBG JU"
+            kicker="People · AWS Student Builder Group at Jahangirnagar University"
             title="The builders behind the group."
             description="Student organizers and advisors guiding cloud workshops, open projects, and community learning at Jahangirnagar University."
             dotColor="green"
@@ -92,7 +92,7 @@ export function Team() {
                   The organizing team is being assembled.
                 </h2>
                 <p className="mt-4 text-[16px] leading-[1.65] text-muted">
-                  Meet the student builders and faculty advisors behind AWS SBG JU soon.
+                  Meet the student builders and faculty advisors behind AWS Student Builder Group at Jahangirnagar University soon.
                 </p>
                 <div className="mt-8">
                   <Button to="/join" variant="primary">

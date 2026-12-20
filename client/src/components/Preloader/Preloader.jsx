@@ -66,7 +66,7 @@ export function Preloader({ onComplete }) {
             <div className="preloader-tile-right flex h-12 w-12 items-center justify-center">
               <img
                 src="/assets/aws-sbg.png"
-                alt="AWS SBG JU"
+                alt="AWS Student Builder Group at Jahangirnagar University"
                 className="h-12 w-12 object-contain"
               />
             </div>
@@ -91,7 +91,7 @@ export function Preloader({ onComplete }) {
           <div className="preloader-tile-right hidden h-16 w-16 shrink-0 items-center justify-center md:flex">
             <img
               src="/assets/aws-sbg.png"
-              alt="AWS SBG JU"
+              alt="AWS Student Builder Group at Jahangirnagar University"
               className="h-16 w-16 object-contain"
             />
           </div>

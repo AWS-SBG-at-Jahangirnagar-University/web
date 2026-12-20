@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Mail, ExternalLink } from 'lucide-react';
+import { CheckCircle2, ExternalLink } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { CanopyTile } from '../../components/CanopyTile';
 import { ConsentCheckbox, FormField } from '../../components/FormField';
@@ -7,6 +7,89 @@ import { SectionHeading } from '../../components/SectionHeading';
 import { Seo } from '../../components/Seo';
 import { links } from '../../data/links';
 import { postContact } from '../../lib/api';
+
+const FULL_NAME = 'AWS Student Builder Group at Jahangirnagar University';
+const JU_MAPS_EMBED =
+  'https://www.google.com/maps?q=Jahangirnagar+University,+Savar,+Dhaka&output=embed';
+const JU_MAPS_LINK =
+  'https://www.google.com/maps?q=Jahangirnagar+University,+Savar,+Dhaka';
+
+/* Cloud Canopy line-icon style (1.5px stroke, no emoji) */
+function MailIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0 text-canopy-green"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="1" />
+      <path d="M3 7l9 6 9-6" />
+    </svg>
+  );
+}
+
+function MeetupIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0 text-canopy-cyan"
+      aria-hidden="true"
+    >
+      <path d="M4.5 18.5L7.2 7.5c.3-1.2 1.8-1.5 2.5-.5l2.3 3.5 2.3-3.5c.7-1 2.2-.7 2.5.5l2.7 11" />
+      <circle cx="12" cy="17.5" r="1.5" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0 text-canopy-cyan"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
+      <path d="M8 10.5V16.5" />
+      <path d="M8 7.5v.01" />
+      <path d="M12 16.5v-3.5a2 2 0 014 0v3.5" />
+      <path d="M12 10.5v6" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0 text-canopy-cyan"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
+      <path d="M15 8h-1.8a2.2 2.2 0 00-2.2 2.2V20.5" />
+      <path d="M9.5 13h5" />
+    </svg>
+  );
+}
 
 const INITIAL_FORM = {
   name: '',
@@ -81,7 +164,7 @@ export function Contact() {
     <>
       <Seo
         title="Contact"
-        description="Get in touch with the AWS Student Builder Group at Jahangirnagar University."
+        description={`Get in touch with the ${FULL_NAME}.`}
         path="/contact"
       />
 
@@ -89,7 +172,7 @@ export function Contact() {
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
             as="h1"
-            kicker="Contact · AWS SBG JU"
+            kicker="Contact"
             title="Start a conversation."
             description="Questions about workshops, collaborations, speaking, or joining the group? Reach out directly or send a note below."
             dotColor="cyan"
@@ -101,7 +184,7 @@ export function Contact() {
       <section className="bg-forest">
         <div className="canopy-container py-14 md:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left column: contact channels & resources */}
+            {/* Left column: connect channels + JU map + resources */}
             <div className="space-y-8 lg:col-span-5">
               <div className="border border-line bg-surface p-6 md:p-8">
                 <div className="mb-5 flex items-center justify-between">
@@ -118,9 +201,9 @@ export function Contact() {
                     </p>
                     <a
                       href={links.email}
-                      className="mt-1 inline-flex items-center gap-2 text-[15px] text-ivory transition-colors hover:text-canopy-green"
+                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
                     >
-                      <Mail className="h-4 w-4 text-canopy-green" aria-hidden="true" />
+                      <MailIcon />
                       <span>{links.emailAddress}</span>
                     </a>
                   </li>
@@ -132,10 +215,11 @@ export function Contact() {
                       href={links.meetup}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-2 text-[15px] text-ivory transition-colors hover:text-canopy-green"
+                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
                     >
-                      <span>AWS SBG at Jahangirnagar University</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                      <MeetupIcon />
+                      <span>{FULL_NAME}</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
                     </a>
                   </li>
                   <li className="py-3.5">
@@ -146,10 +230,11 @@ export function Contact() {
                       href={links.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-2 text-[15px] text-ivory transition-colors hover:text-canopy-green"
+                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
                     >
+                      <LinkedInIcon />
                       <span>linkedin.com/company/awssbgju</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
                     </a>
                   </li>
                   <li className="py-3.5 last:pb-0">
@@ -160,13 +245,43 @@ export function Contact() {
                       href={links.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-2 text-[15px] text-ivory transition-colors hover:text-canopy-green"
+                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
                     >
+                      <FacebookIcon />
                       <span>facebook.com/AWSsbgJU</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
                     </a>
                   </li>
                 </ul>
+              </div>
+
+              {/* Embedded Google Maps location for Jahangirnagar University */}
+              <div className="border border-line bg-surface">
+                <div className="flex items-center justify-between border-b border-line-soft px-5 py-3">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                    Jahangirnagar University · Savar, Dhaka
+                  </span>
+                  <a
+                    href={JU_MAPS_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-canopy-cyan transition-colors hover:text-ivory"
+                  >
+                    <span>Open in Maps</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div className="h-[260px] w-full overflow-hidden bg-void">
+                  <iframe
+                    title="Jahangirnagar University, Savar, Dhaka, Bangladesh map"
+                    src={JU_MAPS_EMBED}
+                    className="h-full w-full border-0"
+                    style={{ filter: 'grayscale(1) invert(0.92) contrast(0.92) brightness(0.92)' }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
               </div>
 
               <div className="border border-line bg-surface p-6 md:p-8">
@@ -315,7 +430,7 @@ export function Contact() {
                       onChange={handleChange('consent')}
                       error={errors.consent}
                     >
-                      I consent to AWS SBG JU using my name and email address to respond to this inquiry.
+                      I consent to AWS Student Builder Group at Jahangirnagar University using my name and email address to respond to this inquiry
                     </ConsentCheckbox>
 
                     <div className="pt-2">

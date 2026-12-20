@@ -5,7 +5,7 @@ export const submitContact = async (req, res, next) => {
     const { name, email, subject, message } = req.validatedBody;
 
     const mailText = [
-      'New Contact Inquiry — AWS SBG JU Website',
+      'New Contact Inquiry — AWS Student Builder Group at Jahangirnagar University Website',
       '----------------------------------------',
       `Name: ${name}`,
       `Email: ${email}`,
@@ -17,7 +17,7 @@ export const submitContact = async (req, res, next) => {
 
     const result = await sendNotificationMail({
       category: 'contact',
-      subject: `[AWS SBG JU Contact] ${subject}`,
+      subject: `[AWS Student Builder Group at Jahangirnagar University Contact] ${subject}`,
       replyTo: `${name} <${email}>`,
       text: mailText,
       payload: { name, email, subject, messageLength: message.length },
