@@ -1,0 +1,22 @@
+{
+  "name": "AWS Student Builder Group at Jahangirnagar University",
+  "short_name": "AWS SBG JU",
+  "description": "Exploring the AWS Cloud and modern technologies ~ one project, one workshop, one commit at a time, together.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#050706",
+  "background_color": "#050706",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32 48x48 64x64",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/assets/aws-sbg.png",
+      "sizes": "1200x1200",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
