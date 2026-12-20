@@ -81,8 +81,8 @@ const FIELD_ORDER = [
   { key: 'contactNumber', id: 'join-contact-number' },
   { key: 'personalEmail', id: 'join-personal-email' },
   { key: 'educationalEmail', id: 'join-educational-email' },
-  { key: 'declarationAccepted', id: 'join-declaration' },
   { key: 'whyJoin', id: 'join-why' },
+  { key: 'declarationAccepted', id: 'join-declaration' },
 ];
 
 const INITIAL_FORM = {
@@ -475,7 +475,20 @@ export function Join() {
                       />
                     </div>
 
-                    {/* 9. Declaration */}
+                    {/* 9. Why join */}
+                    <FormField
+                      id="join-why"
+                      label="Why join AWS Student Builder Group at Jahangirnagar University?"
+                      type="textarea"
+                      rows={4}
+                      required
+                      value={form.whyJoin}
+                      onChange={handleChange('whyJoin')}
+                      error={errors.whyJoin}
+                      placeholder="What are you curious about, or what would you like to build?"
+                    />
+
+                    {/* 10. Declaration */}
                     <div className="rounded-input border border-[#C6CFC8] bg-white p-4">
                       <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-void/80">
                         Declaration
@@ -498,19 +511,6 @@ export function Join() {
                         </span>
                       </ConsentCheckbox>
                     </div>
-
-                    {/* 10. Why join */}
-                    <FormField
-                      id="join-why"
-                      label="Why join AWS Student Builder Group at Jahangirnagar University?"
-                      type="textarea"
-                      rows={4}
-                      required
-                      value={form.whyJoin}
-                      onChange={handleChange('whyJoin')}
-                      error={errors.whyJoin}
-                      placeholder="What are you curious about, or what would you like to build?"
-                    />
 
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <Button
