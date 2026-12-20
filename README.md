@@ -20,7 +20,6 @@ Production-ready, responsive, multi-page website for the **AWS Student Builder G
 ├── server/          # Node.js + Express API
 │   └── src/         # Config, middleware, controllers, routes
 ├── agents/          # Agent conventions and build checklist
-├── assets/          # Original source assets
 ├── LICENSE
 └── README.md
 ```
