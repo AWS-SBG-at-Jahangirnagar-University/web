@@ -47,7 +47,7 @@ function FooterColumn({ heading, items }) {
 export function Footer() {
   return (
     <footer className="border-t border-line bg-forest">
-      {/* Top motif rail: white CanopyTiles right-aligned on desktop, left-aligned max 4 on mobile */}
+      {/* Top motif rail: dark-surface CanopyTiles right-aligned on desktop, left-aligned max 4 on mobile */}
       <div className="border-b border-line-soft">
         <div className="canopy-container flex items-center justify-start gap-2 py-5 md:justify-end">
           {railTiles.map((tileIndex, idx) => (
@@ -66,29 +66,42 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-6">
           {/* Brand block */}
           <div className="md:col-span-4">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <AwsWordmark className="h-8 w-8" />
-              <span className="h-6 w-px bg-line" aria-hidden="true" />
+            {/* 1. Two-logo + two-line bold lockup */}
+            <Link
+              to="/"
+              className="inline-flex items-center gap-3 rounded-sharp focus-visible:outline-offset-4"
+              aria-label="AWS Student Builder Group at Jahangirnagar University"
+            >
+              <AwsWordmark className="h-8 w-8 shrink-0" />
+              <span className="flex flex-col leading-[1.18]">
+                <span className="text-[13px] font-bold tracking-[-0.01em] text-ivory">
+                  AWS Student Builder Group
+                </span>
+                <span className="text-[13px] font-bold tracking-[-0.01em] text-ivory">
+                  at Jahangirnagar University
+                </span>
+              </span>
               <img
                 src="/assets/aws-sbg.png"
                 alt=""
-                width="28"
-                height="28"
-                className="h-7 w-7 rounded-sharp border border-line object-cover"
+                width="32"
+                height="32"
+                className="h-8 w-8 shrink-0 object-contain"
               />
-              <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ivory">
-                AWS SBG JU
-              </span>
             </Link>
+
+            {/* 2. Description */}
             <p className="mt-4 max-w-sm text-[14px] leading-[1.65] text-muted">
               {brandCopy.footerSummary}
             </p>
+
+            {/* 3. Tagline */}
             <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-canopy-green">
               Where Nature Meets the Cloud.
             </p>
           </div>
 
-          {/* Link columns */}
+          {/* 4. Link columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 md:col-span-8 md:gap-6">
             <FooterColumn heading="Explore" items={footerColumns.explore} />
             <FooterColumn heading="Connect" items={footerColumns.connect} />
@@ -97,7 +110,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom line */}
+        {/* 5. Bottom line */}
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[12px] text-ivory/90">
             © 2026 AWS Student Builder Group at Jahangirnagar University
@@ -105,18 +118,6 @@ export function Footer() {
           <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
             Learn <span className="text-canopy-green">·</span> Build{' '}
             <span className="text-canopy-cyan">·</span> Share
-          </p>
-        </div>
-      </div>
-
-      {/* Legal strip */}
-      <div className="border-t border-line bg-void">
-        <div className="canopy-container py-5">
-          <p className="font-mono text-[11px] leading-[1.7] text-muted">
-            {brandCopy.legalText}
-          </p>
-          <p className="mt-2 font-mono text-[11px] text-muted/80">
-            {brandCopy.copyright} All rights reserved.
           </p>
         </div>
       </div>

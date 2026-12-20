@@ -37,31 +37,28 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line bg-void min-[960px]:h-[72px]">
       <div className="canopy-container flex h-full items-center justify-between gap-4">
-        {/* Left lockup: aws wordmark + aws-sbg square mark + two-line text */}
+        {/* Left lockup: AWS logo + two bold lines + aws-sbg.png */}
         <Link
           to="/"
-          className="group flex shrink-0 items-center gap-3 rounded-sharp focus-visible:outline-offset-4"
+          className="group flex shrink-0 items-center gap-2.5 rounded-sharp focus-visible:outline-offset-4 min-[960px]:gap-3"
           aria-label="AWS Student Builder Group at Jahangirnagar University — Home"
         >
-          <span className="flex items-center gap-2">
-            <AwsWordmark className="h-7 w-7 min-[960px]:h-8 min-[960px]:w-8" />
-            <span className="h-6 w-px bg-line" aria-hidden="true" />
-            <img
-              src="/assets/aws-sbg.png"
-              alt=""
-              width="28"
-              height="28"
-              className="h-7 w-7 rounded-sharp border border-line object-cover min-[960px]:h-8 min-[960px]:w-8"
-            />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-ivory">
-              AWS SBG
+          <AwsWordmark className="h-7 w-7 shrink-0 min-[960px]:h-8 min-[960px]:w-8" />
+          <span className="flex flex-col leading-[1.15]">
+            <span className="text-[11px] font-bold tracking-[-0.01em] text-ivory min-[960px]:text-[12px]">
+              AWS Student Builder Group
             </span>
-            <span className="mt-1 text-[11px] font-medium text-muted min-[960px]:text-[12px]">
-              Jahangirnagar University
+            <span className="text-[11px] font-bold tracking-[-0.01em] text-ivory min-[960px]:text-[12px]">
+              at Jahangirnagar University
             </span>
           </span>
+          <img
+            src="/assets/aws-sbg.png"
+            alt=""
+            width="32"
+            height="32"
+            className="h-7 w-7 shrink-0 object-contain min-[960px]:h-8 min-[960px]:w-8"
+          />
         </Link>
 
         {/* Desktop navigation (>= 960px) — Constitution intentionally omitted */}
@@ -171,7 +168,7 @@ export function Navbar() {
               <span aria-hidden="true">↗</span>
             </Button>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-              AWS SBG · Jahangirnagar University
+              AWS Student Builder Group · Jahangirnagar University
             </p>
           </div>
         </div>

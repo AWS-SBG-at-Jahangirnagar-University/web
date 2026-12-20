@@ -51,7 +51,7 @@ server/
 - `client/public/assets/aws-sbg.png` — favicon source, navbar lockup, OG image
 - `client/public/assets/aws-logo.svg` — AWS wordmark source (inline ivory + orange variant used on dark surfaces so `#252F3E` stays legible)
 - `client/public/assets/JU_logo.png` — Jahangirnagar University emblem (transparent PNG; render on a clean light badge)
-- `client/public/assets/svg/1.svg–10.svg` — Cloud Canopy block motifs (MUST always render inside white `#FFFFFF` square tiles with `1px` `--line` border)
+- `client/public/assets/svg/1.svg–10.svg` — Cloud Canopy block motifs (render directly on dark/transparent `--surface` tiles with no white border or white background box)
 
 ## Environment Variables
 

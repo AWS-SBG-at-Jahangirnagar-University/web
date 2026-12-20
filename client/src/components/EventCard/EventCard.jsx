@@ -10,6 +10,51 @@ const tagStyles = {
 };
 
 export function EventCard({ event, featured = false }) {
+  if (event.isComingSoon) {
+    return (
+      <article className="relative flex flex-col justify-between gap-8 border border-line bg-surface p-6 md:p-10 lg:flex-row lg:items-center">
+        <div className="max-w-2xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-sharp border border-canopy-cyan/40 bg-canopy-cyan/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-canopy-cyan">
+              <span className="h-1.5 w-1.5 bg-canopy-cyan" aria-hidden="true" />
+              {event.statusLabel || 'Coming Soon'}
+            </span>
+          </div>
+
+          <h2 className="mt-4 text-[26px] font-semibold leading-[1.16] tracking-[-0.025em] text-ivory sm:text-[34px]">
+            {event.title}
+          </h2>
+
+          <p className="mt-4 text-[15px] leading-[1.7] text-muted sm:text-[16px]">
+            {event.summary}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button
+              variant="secondary"
+              disabled
+              className="min-h-[42px] border-line bg-surface-2 px-5 py-2 text-[12px] text-muted"
+            >
+              Coming Soon
+            </Button>
+            <Button
+              to="/contact"
+              variant="secondary"
+              className="min-h-[42px] px-5 py-2 text-[12px]"
+            >
+              <span>Notify me</span>
+              <span aria-hidden="true">↗</span>
+            </Button>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center lg:justify-end">
+          <CanopyTile index={event.tile || 6} size={72} />
+        </div>
+      </article>
+    );
+  }
+
   const isPast = event.status === 'past';
 
   return (
@@ -28,20 +73,22 @@ export function EventCard({ event, featured = false }) {
           featured ? 'lg:col-span-7' : ''
         )}
       >
-        <div
-          className={cn(
-            'flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-sharp border border-line bg-paper text-void',
-            isPast ? 'event-date-offset-past grayscale' : 'event-date-offset'
-          )}
-          aria-label={`Event date ${event.displayMonth} ${event.displayDay}`}
-        >
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">
-            {event.displayMonth}
-          </span>
-          <span className="text-[24px] font-bold leading-none tracking-[-0.03em]">
-            {event.displayDay}
-          </span>
-        </div>
+        {event.displayMonth && event.displayDay && (
+          <div
+            className={cn(
+              'flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-sharp border border-line bg-paper text-void',
+              isPast ? 'event-date-offset-past grayscale' : 'event-date-offset'
+            )}
+            aria-label={`Event date ${event.displayMonth} ${event.displayDay}`}
+          >
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">
+              {event.displayMonth}
+            </span>
+            <span className="text-[24px] font-bold leading-none tracking-[-0.03em]">
+              {event.displayDay}
+            </span>
+          </div>
+        )}
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -73,12 +120,6 @@ export function EventCard({ event, featured = false }) {
                 {cat}
               </span>
             ))}
-
-            {event.isPlaceholder && (
-              <span className="rounded-sharp border border-line-soft bg-void px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
-                Sample
-              </span>
-            )}
           </div>
 
           <h3
@@ -105,22 +146,30 @@ export function EventCard({ event, featured = false }) {
       >
         <div className="mb-5 flex items-center justify-between gap-4">
           <dl className="space-y-2.5 text-[13px] text-muted">
-            <div className="flex items-center gap-2.5">
-              <Clock className="h-3.5 w-3.5 shrink-0 text-canopy-cyan" aria-hidden="true" />
-              <dd className="font-mono text-[12px]">{event.time}</dd>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-canopy-green" aria-hidden="true" />
-              <dd>{event.location}</dd>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Calendar className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
-              <dd className="font-mono text-[12px]">{event.format}</dd>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Users className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
-              <dd className="font-mono text-[12px]">{event.seats}</dd>
-            </div>
+            {event.time && (
+              <div className="flex items-center gap-2.5">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-canopy-cyan" aria-hidden="true" />
+                <dd className="font-mono text-[12px]">{event.time}</dd>
+              </div>
+            )}
+            {event.location && (
+              <div className="flex items-center gap-2.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-canopy-green" aria-hidden="true" />
+                <dd>{event.location}</dd>
+              </div>
+            )}
+            {event.format && (
+              <div className="flex items-center gap-2.5">
+                <Calendar className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
+                <dd className="font-mono text-[12px]">{event.format}</dd>
+              </div>
+            )}
+            {event.seats && (
+              <div className="flex items-center gap-2.5">
+                <Users className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
+                <dd className="font-mono text-[12px]">{event.seats}</dd>
+              </div>
+            )}
           </dl>
 
           <CanopyTile
@@ -130,20 +179,22 @@ export function EventCard({ event, featured = false }) {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button
-            href={event.rsvpUrl}
-            external
-            variant={isPast ? 'secondary' : featured ? 'orange' : 'primary'}
-            className={cn(
-              'min-h-[40px] px-4 py-2 text-[12px]',
-              isPast && 'border-line text-muted hover:border-line hover:bg-surface-2 hover:text-ivory'
-            )}
-          >
-            <span>{isPast ? 'View recap on Meetup' : 'RSVP on Meetup'}</span>
-            <span aria-hidden="true">↗</span>
-          </Button>
-        </div>
+        {event.rsvpUrl && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              href={event.rsvpUrl}
+              external
+              variant={isPast ? 'secondary' : featured ? 'orange' : 'primary'}
+              className={cn(
+                'min-h-[40px] px-4 py-2 text-[12px]',
+                isPast && 'border-line text-muted hover:border-line hover:bg-surface-2 hover:text-ivory'
+              )}
+            >
+              <span>{isPast ? 'View recap on Meetup' : 'RSVP on Meetup'}</span>
+              <span aria-hidden="true">↗</span>
+            </Button>
+          </div>
+        )}
       </div>
     </article>
   );
