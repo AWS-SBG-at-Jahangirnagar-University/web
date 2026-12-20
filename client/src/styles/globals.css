@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #050706;
+  --bg-forest: #0A0F0C;
+  --surface: #111813;
+  --surface-2: #151E18;
+  --text: #F4F7F1;
+  --text-muted: #9AA79D;
+  --line: #27352C;
+  --line-soft: #1A241E;
+  --green: #66E84B;
+  --green-deep: #2F7A3A;
+  --cyan: #48CAE4;
+  --river: #0C80FF;
+  --purple: #A747F5;
+  --pink: #F73E82;
+  --orange: #FF9900;
+  --teal: #083D4D;
+  --paper: #F4F7F1;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text);
+    font-family: 'Instrument Sans', 'Manrope', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+  }
+}
+
+/* Faint 1px architectural grid used in preloader and hero field */
+.canopy-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(39, 53, 44, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 53, 44, 0.32) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.canopy-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(39, 53, 44, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 53, 44, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Form focus ring on light --paper surface: 2px black + 4px green offset */
+.paper-input:focus-visible,
+.paper-input:focus {
+  outline: 2px solid #050706;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--green);
+}
+
+.paper-input-error {
+  border-color: var(--pink) !important;
+}
+
+.paper-input-error:focus-visible,
+.paper-input-error:focus {
+  outline: 2px solid var(--pink);
+  box-shadow: 0 0 0 4px rgba(247, 62, 130, 0.3);
+}
+
+/* Button hover shadow (subtle purple 3px offset) */
+.btn-primary-canopy:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 0 var(--purple);
+}
+
+/* Offset shadow used only on event date tile */
+.event-date-offset {
+  box-shadow: 4px 4px 0 0 var(--green);
+}
+
+.event-date-offset-past {
+  box-shadow: 4px 4px 0 0 var(--line);
+}
+
+/* Scroll reveal helper */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Preloader exact keyframes */
+@keyframes riseSettle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawStrata {
+  from {
+    stroke-dashoffset: 1200;
+    opacity: 0.15;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.preloader-wordmark {
+  opacity: 0;
+  animation: riseSettle 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+}
+
+.preloader-tile-left {
+  opacity: 0;
+  animation: slideFromLeft 750ms cubic-bezier(0.22, 1, 0.36, 1) 600ms forwards;
+}
+
+.preloader-tile-right {
+  opacity: 0;
+  animation: slideFromRight 750ms cubic-bezier(0.22, 1, 0.36, 1) 600ms forwards;
+}
+
+.preloader-center-text {
+  opacity: 0;
+  animation: fadeReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms forwards;
+}
+
+.preloader-strata-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  opacity: 0.15;
+  animation: drawStrata 950ms cubic-bezier(0.22, 1, 0.36, 1) 1550ms forwards;
+}
+
+.preloader-exit {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Manual reduced-motion toggle class */
+.reduced-motion .preloader-wordmark,
+.reduced-motion .preloader-tile-left,
+.reduced-motion .preloader-tile-right,
+.reduced-motion .preloader-center-text {
+  transform: none;
+  animation: fadeReveal 300ms ease-out 0ms forwards;
+}
+
+.reduced-motion .preloader-strata-path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  animation: none;
+}
+
+.reduced-motion .preloader-exit {
+  transform: none;
+  transition: opacity 250ms ease-out;
+}
+
+.reduced-motion .reveal-item {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.reduced-motion .btn-primary-canopy:hover:not(:disabled) {
+  transform: none;
+}
+
+/* OS prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .preloader-wordmark,
+  .preloader-tile-left,
+  .preloader-tile-right,
+  .preloader-center-text {
+    transform: none !important;
+    animation: fadeReveal 300ms ease-out 0ms forwards !important;
+  }
+
+  .preloader-strata-path {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .preloader-exit {
+    transform: none !important;
+    transition: opacity 250ms ease-out !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-primary-canopy:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+/* Utility for crisp 1px horizontal section rules */
+.canopy-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .canopy-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
