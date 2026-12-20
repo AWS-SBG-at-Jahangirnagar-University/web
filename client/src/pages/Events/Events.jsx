@@ -77,7 +77,7 @@ export function Events() {
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
             as="h1"
-            kicker="Calendar · Jahangirnagar University"
+            kicker="Calendar"
             title="Events"
             description="Workshops, labs, and build sessions at JU."
             dotColor="cyan"

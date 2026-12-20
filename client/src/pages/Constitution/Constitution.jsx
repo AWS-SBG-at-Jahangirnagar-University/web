@@ -5,7 +5,7 @@ export function Constitution() {
     <>
       <Seo
         title="Constitution"
-        description="Constitution — AWS Student Builder Group, Jahangirnagar University."
+        description="Constitution — AWS Student Builder Group at Jahangirnagar University."
         path="/constitution"
       />
 
@@ -13,10 +13,10 @@ export function Constitution() {
         <div className="canopy-container">
           <div className="mx-auto max-w-2xl border border-line bg-surface px-8 py-16 text-center md:px-14 md:py-20">
             <h1 className="sr-only">
-              Constitution — AWS Student Builder Group, Jahangirnagar University
+              Constitution — AWS Student Builder Group at Jahangirnagar University
             </h1>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              Constitution — AWS Student Builder Group, Jahangirnagar University
+              Constitution — AWS Student Builder Group at Jahangirnagar University
             </p>
             <p className="mt-5 text-[32px] font-semibold leading-[1.12] tracking-[-0.025em] text-ivory sm:text-[44px]">
               Soon will be updated.

@@ -7,8 +7,6 @@ import { CanopyField } from './CanopyField';
 import {
   brandCopy,
   globalCommunityCopy,
-  introStatementLead,
-  introStatementRest,
   welcomeParagraphs,
   whatWeDo,
 } from '../../data/content';
@@ -24,12 +22,7 @@ export function Home({ preloaderDone = true }) {
         <div className="canopy-container py-14 md:py-20 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
-                <span className="h-1.5 w-1.5 shrink-0 bg-canopy-green" aria-hidden="true" />
-                <span>{brandCopy.kicker}</span>
-              </p>
-
-              <h1 className="mt-5 text-[40px] font-semibold leading-[1.03] tracking-[-0.03em] text-ivory sm:text-[56px] lg:text-[72px]">
+              <h1 className="text-[40px] font-semibold leading-[1.03] tracking-[-0.03em] text-ivory sm:text-[56px] lg:text-[72px]">
                 {brandCopy.tagline}
               </h1>
 
@@ -51,16 +44,6 @@ export function Home({ preloaderDone = true }) {
             <div className="lg:col-span-5">
               <CanopyField active={preloaderDone} />
             </div>
-          </div>
-        </div>
-
-        {/* Intro statement block */}
-        <div className="border-t border-line bg-forest">
-          <div className="canopy-container py-9 md:py-14 lg:py-16">
-            <p className="max-w-[900px] text-left text-[17px] leading-[1.8] text-muted md:text-[19px] md:leading-[1.8]">
-              <span className="text-ivory">{introStatementLead}</span>
-              {introStatementRest}
-            </p>
           </div>
         </div>
       </section>

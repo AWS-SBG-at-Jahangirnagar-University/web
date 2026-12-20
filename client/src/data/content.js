@@ -1,7 +1,6 @@
 export const brandCopy = {
   fullName: 'AWS Student Builder Group at Jahangirnagar University',
   shortName: 'AWS Student Builder Group at Jahangirnagar University',
-  kicker: 'AWS Student Builder Group · Jahangirnagar University',
   tagline: 'Where Nature Meets the Cloud.',
   supportingLine:
     'Exploring the AWS Cloud and modern technologies ~ one project, one workshop, one commit at a time, together.',
@@ -52,10 +51,6 @@ export const whatWeDo = [
 
 export const globalCommunityCopy =
   'AWS Student Builder Groups (formerly AWS Cloud Clubs) are vibrant, student-led communities where post-secondary students and independent learners come together to explore, create, and innovate with AWS. Today, the community spans 600+ colleges and universities across 63 countries.';
-
-export const introStatementLead = 'AWS Student Builder Group at Jahangirnagar University';
-export const introStatementRest =
-  ' is a student-led, student-driven user group focused on learning about the Cloud via AWS technologies. The goal of this club is to teach students about the AWS Cloud and its various use cases, including those related to security, AI, business analytics, business transformation, etc.';
 
 export const principles = [
   {

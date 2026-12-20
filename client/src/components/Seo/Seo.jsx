@@ -18,8 +18,8 @@ function upsertMeta(selector, attributes) {
 export function Seo({ title, description = DEFAULT_DESCRIPTION, path = '/' }) {
   useEffect(() => {
     const fullTitle = title
-      ? `${title} · AWS Student Builder Group at Jahangirnagar University`
-      : 'AWS Student Builder Group · Jahangirnagar University';
+      ? `${title} - AWS Student Builder Group at Jahangirnagar University`
+      : 'AWS Student Builder Group - Jahangirnagar University';
     const canonicalUrl = `${SITE_URL.replace(/\/+$/, '')}${path}`;
 
     document.title = fullTitle;

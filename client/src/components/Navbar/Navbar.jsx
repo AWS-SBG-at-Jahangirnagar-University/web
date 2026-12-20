@@ -168,7 +168,7 @@ export function Navbar() {
               <span aria-hidden="true">↗</span>
             </Button>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-              AWS Student Builder Group · Jahangirnagar University
+              AWS Student Builder Group - Jahangirnagar University
             </p>
           </div>
         </div>

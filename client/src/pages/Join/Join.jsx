@@ -157,7 +157,7 @@ export function Join() {
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
             as="h1"
-            kicker="Membership · AWS Student Builder Group at Jahangirnagar University"
+            kicker="Membership - AWS Student Builder Group at Jahangirnagar University"
             title="Join the group."
             description="Curious is enough."
             dotColor="orange"

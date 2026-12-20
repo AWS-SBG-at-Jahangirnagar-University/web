@@ -116,8 +116,8 @@ export function Footer() {
             © 2026 AWS Student Builder Group at Jahangirnagar University
           </p>
           <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
-            Learn <span className="text-canopy-green">·</span> Build{' '}
-            <span className="text-canopy-cyan">·</span> Share
+            Learn <span className="text-canopy-green">-</span> Build{' '}
+            <span className="text-canopy-cyan">-</span> Share
           </p>
         </div>
       </div>

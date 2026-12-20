@@ -11,8 +11,6 @@ import { postContact } from '../../lib/api';
 const FULL_NAME = 'AWS Student Builder Group at Jahangirnagar University';
 const JU_MAPS_EMBED =
   'https://www.google.com/maps?q=Jahangirnagar+University,+Savar,+Dhaka&output=embed';
-const JU_MAPS_LINK =
-  'https://www.google.com/maps?q=Jahangirnagar+University,+Savar,+Dhaka';
 
 /* Cloud Canopy line-icon style (1.5px stroke, no emoji) */
 function MailIcon() {
@@ -35,18 +33,8 @@ function MailIcon() {
 
 function MeetupIcon() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4 shrink-0 text-canopy-cyan"
-      aria-hidden="true"
-    >
-      <path d="M4.5 18.5L7.2 7.5c.3-1.2 1.8-1.5 2.5-.5l2.3 3.5 2.3-3.5c.7-1 2.2-.7 2.5.5l2.7 11" />
-      <circle cx="12" cy="17.5" r="1.5" />
+    <svg aria-hidden="true" className="h-5 w-5 shrink-0">
+      <use href="#svgrepo-349450" />
     </svg>
   );
 }
@@ -168,6 +156,23 @@ export function Contact() {
         path="/contact"
       />
 
+      {/* Meetup SVG sprite (SuperTinyIcons / SVG Repo #349450, MIT) */}
+      <svg xmlns="http://www.w3.org/2000/svg" style={{ display: 'none' }}>
+        <symbol
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Meetup"
+          role="img"
+          viewBox="0 0 512 512"
+          id="svgrepo-349450"
+        >
+          <rect width="512" height="512" rx="15%" fill="#ed1c40" />
+          <path
+            d="m335 138c6 1 21-16 54-7 57 17 11 98 4 113-10 19-53 101-13 109 18 4 46 0 42 26-3 27-65 13-77 7-52-22-39-77-14-118 10-21 45-70 23-78-14-5-29 34-34 45-6 12-44 86-52 98-20 32-57 16-49-11 11-35 56-116 29-120-14-2-21 14-25 23-8 16-38 102-53 134-19 40-99 23-85-37 5-23 34-113 40-129 12-30 24-69 70-70 13 0 33 15 47 20 14 4 24-24 50-26 32-2 31 20 43 21z"
+            fill="#ffffff"
+          />
+        </symbol>
+      </svg>
+
       <section className="border-b border-line bg-void">
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
@@ -257,20 +262,6 @@ export function Contact() {
 
               {/* Embedded Google Maps location for Jahangirnagar University */}
               <div className="border border-line bg-surface">
-                <div className="flex items-center justify-between border-b border-line-soft px-5 py-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                    Jahangirnagar University · Savar, Dhaka
-                  </span>
-                  <a
-                    href={JU_MAPS_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-canopy-cyan transition-colors hover:text-ivory"
-                  >
-                    <span>Open in Maps</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
                 <div className="h-[260px] w-full overflow-hidden bg-void">
                   <iframe
                     title="Jahangirnagar University, Savar, Dhaka, Bangladesh map"

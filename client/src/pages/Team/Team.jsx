@@ -21,7 +21,7 @@ export function Team() {
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
             as="h1"
-            kicker="People · AWS Student Builder Group at Jahangirnagar University"
+            kicker="People"
             title="The builders behind the group."
             description="Student organizers and advisors guiding cloud workshops, open projects, and community learning at Jahangirnagar University."
             dotColor="green"
@@ -34,7 +34,7 @@ export function Team() {
       <section className="border-b border-line bg-forest">
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
-            kicker="Advisors · Coming Soon"
+            kicker="Advisors - Coming Soon"
             title="Faculty & Industry Advisors"
             dotColor="cyan"
           />
@@ -67,7 +67,7 @@ export function Team() {
       <section className="bg-void">
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
-            kicker="Team · Coming Soon"
+            kicker="Team - Coming Soon"
             title="Organizing Team"
             dotColor="green"
           />
@@ -86,7 +86,7 @@ export function Team() {
                   <CanopyTile index={8} size={40} />
                 </div>
                 <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
-                  TEAM · COMING SOON
+                  TEAM - COMING SOON
                 </p>
                 <h2 className="mt-3 text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-ivory sm:text-[36px]">
                   The organizing team is being assembled.
