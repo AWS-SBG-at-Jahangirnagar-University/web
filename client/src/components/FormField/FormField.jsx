@@ -9,6 +9,7 @@ export function FormField({
   type = 'text',
   value,
   onChange,
+  onBlur,
   error,
   required = false,
   placeholder,
@@ -17,10 +18,13 @@ export function FormField({
   hint,
   className = '',
   autoComplete,
+  inputMode,
+  max,
 }) {
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
-  const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(' ') || undefined;
+  const describedBy =
+    [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className={cn('space-y-1.5', className)}>
@@ -43,8 +47,10 @@ export function FormField({
           rows={rows}
           value={value}
           onChange={onChange}
+          onBlur={onBlur}
           placeholder={placeholder}
           required={required}
+          aria-required={required ? 'true' : undefined}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={describedBy}
           className={cn(inputBase, 'resize-y leading-[1.6]', error && 'paper-input-error')}
@@ -55,10 +61,12 @@ export function FormField({
           name={id}
           value={value}
           onChange={onChange}
+          onBlur={onBlur}
           required={required}
+          aria-required={required ? 'true' : undefined}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={describedBy}
-          className={cn(inputBase, error && 'paper-input-error')}
+          className={cn(inputBase, 'min-h-[44px]', error && 'paper-input-error')}
         >
           {options.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -73,9 +81,13 @@ export function FormField({
           type={type}
           value={value}
           onChange={onChange}
+          onBlur={onBlur}
           placeholder={placeholder}
           required={required}
           autoComplete={autoComplete}
+          inputMode={inputMode}
+          max={max}
+          aria-required={required ? 'true' : undefined}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={describedBy}
           className={cn(inputBase, 'min-h-[44px]', error && 'paper-input-error')}
@@ -97,7 +109,7 @@ export function FormField({
   );
 }
 
-export function ConsentCheckbox({ id, checked, onChange, error, children }) {
+export function ConsentCheckbox({ id, checked, onChange, error, required = false, children }) {
   const errorId = `${id}-error`;
 
   return (
@@ -109,6 +121,8 @@ export function ConsentCheckbox({ id, checked, onChange, error, children }) {
           type="checkbox"
           checked={checked}
           onChange={onChange}
+          required={required}
+          aria-required={required ? 'true' : undefined}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={error ? errorId : undefined}
           className={cn(

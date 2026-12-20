@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { CanopyTile } from '../../components/CanopyTile';
@@ -7,33 +7,58 @@ import { SectionHeading } from '../../components/SectionHeading';
 import { Seo } from '../../components/Seo';
 import { links } from '../../data/links';
 import { postJoin } from '../../lib/api';
-import { cn } from '../../lib/cn';
 
-const INTEREST_OPTIONS = [
-  'Cloud Architecture',
-  'AI / ML',
-  'Serverless & Backend',
-  'Security & IAM',
-  'DevOps & CI/CD',
-  'Data & Analytics',
+const DEPARTMENTS = [
+  'Computer Science and Engineering',
+  'Mathematics',
+  'Physics',
+  'Environmental Sciences',
+  'Statistics and Data Science',
+  'Geological Sciences',
+  'Chemistry',
+  'Botany',
+  'Biochemistry & Molecular Biology',
+  'Zoology',
+  'Pharmacy',
+  'Microbiology',
+  'Biotechnology & Genetic Engineering',
+  'Public Health and Informatics',
+  'Economics',
+  'Urban & Regional Planning',
+  'Anthropology',
+  'Geography & Environment',
+  'Government & Politics',
+  'Public Administration',
+  'Finance & Banking',
+  'Marketing',
+  'Accounting and Information Systems',
+  'Management Studies',
+  'Law & Justice',
+  'International Relations',
+  'English',
+  'History',
+  'Philosophy',
+  'Drama and Dramatics',
+  'Archaeology',
+  'Bangla',
+  'Journalism and Media Studies',
+  'Fine Art',
+  'Institute of Business Administration',
+  'Institute of Information Technology',
+  'Institute of Remote Sensing and GIS',
+  'Institute of Comparative Literature and Culture',
 ];
 
-const YEAR_OPTIONS = [
-  { value: '', label: 'Select year / batch' },
-  { value: '1st Year', label: '1st Year' },
-  { value: '2nd Year', label: '2nd Year' },
-  { value: '3rd Year', label: '3rd Year' },
-  { value: '4th Year', label: '4th Year' },
-  { value: 'Masters', label: 'Masters' },
-  { value: 'Recent Graduate / Independent', label: 'Recent Graduate / Independent' },
+const BATCHES = ['Batch 51', 'Batch 52', 'Batch 53', 'Batch 54', 'Batch 55'];
+
+const DEPARTMENT_OPTIONS = [
+  { value: '', label: 'Select one' },
+  ...DEPARTMENTS.map((dept) => ({ value: dept, label: dept })),
 ];
 
-const EXPERIENCE_OPTIONS = [
-  { value: '', label: 'Select experience level' },
-  { value: 'Beginner', label: 'Beginner — brand new to AWS & cloud' },
-  { value: 'Exploring', label: 'Exploring — tried a few tutorials or labs' },
-  { value: 'Intermediate', label: 'Intermediate — built small deployed projects' },
-  { value: 'Builder', label: 'Builder — comfortable shipping on AWS' },
+const BATCH_OPTIONS = [
+  { value: '', label: 'Select batch' },
+  ...BATCHES.map((batch) => ({ value: batch, label: batch })),
 ];
 
 const BENEFITS = [
@@ -43,48 +68,97 @@ const BENEFITS = [
   'Direct connection with mentors, builders, and the global SBG network',
 ];
 
+const FULL_NAME_REGEX = /^[A-Z][A-Z\s.'-]*$/;
+const BD_MOBILE_REGEX = /^01[3-9][0-9]{8}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const FIELD_ORDER = [
+  { key: 'fullName', id: 'join-full-name' },
+  { key: 'dateOfBirth', id: 'join-dob' },
+  { key: 'department', id: 'join-department' },
+  { key: 'batch', id: 'join-batch' },
+  { key: 'registrationNumber', id: 'join-registration-number' },
+  { key: 'contactNumber', id: 'join-contact-number' },
+  { key: 'personalEmail', id: 'join-personal-email' },
+  { key: 'educationalEmail', id: 'join-educational-email' },
+  { key: 'declarationAccepted', id: 'join-declaration' },
+  { key: 'whyJoin', id: 'join-why' },
+];
+
 const INITIAL_FORM = {
-  name: '',
-  email: '',
-  studentId: '',
+  fullName: '',
+  dateOfBirth: '',
   department: '',
-  year: '',
-  interests: [],
-  experienceLevel: '',
+  batch: '',
+  registrationNumber: '',
+  contactNumber: '',
+  personalEmail: '',
+  educationalEmail: '',
+  declarationAccepted: false,
   whyJoin: '',
-  consent: false,
 };
+
+function isValidPastDate(dateString) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return false;
+  const parsed = new Date(`${dateString}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return false;
+  const [y, m, d] = dateString.split('-').map(Number);
+  if (
+    parsed.getUTCFullYear() !== y ||
+    parsed.getUTCMonth() + 1 !== m ||
+    parsed.getUTCDate() !== d
+  ) {
+    return false;
+  }
+  const today = new Date();
+  const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  return parsed.getTime() < todayUtc;
+}
 
 function validateJoin(values) {
   const errors = {};
-  if (!values.name.trim() || values.name.trim().length < 2) {
-    errors.name = 'Please enter your full name.';
+  const trimmedName = values.fullName.trim();
+
+  if (!trimmedName || !FULL_NAME_REGEX.test(trimmedName)) {
+    errors.fullName = 'Please enter your full name in capital letters.';
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email address.';
+
+  if (!values.dateOfBirth || !isValidPastDate(values.dateOfBirth)) {
+    errors.dateOfBirth = 'Please enter a valid date of birth in the past.';
   }
-  if (!values.studentId.trim() || values.studentId.trim().length < 3) {
-    errors.studentId = 'Please enter your JU student ID.';
+
+  if (!values.department || !DEPARTMENTS.includes(values.department)) {
+    errors.department = 'Please select your department or institute.';
   }
-  if (!values.department.trim() || values.department.trim().length < 2) {
-    errors.department = 'Please enter your department.';
+
+  if (!values.batch || !BATCHES.includes(values.batch)) {
+    errors.batch = 'Please select your batch.';
   }
-  if (!values.year) {
-    errors.year = 'Please select your year or batch.';
+
+  if (!values.registrationNumber.trim() || !/^\d+$/.test(values.registrationNumber.trim())) {
+    errors.registrationNumber = 'Please enter a numeric registration number.';
   }
-  if (values.interests.length === 0) {
-    errors.interests = 'Please choose at least one area of interest.';
+
+  if (!BD_MOBILE_REGEX.test(values.contactNumber.trim())) {
+    errors.contactNumber = 'Enter a valid 11-digit Bangladeshi mobile number (e.g., 01612345678).';
   }
-  if (!values.experienceLevel) {
-    errors.experienceLevel = 'Please select your experience level.';
+
+  if (!EMAIL_REGEX.test(values.personalEmail.trim())) {
+    errors.personalEmail = 'Please enter a valid personal email address.';
   }
-  if (!values.whyJoin.trim() || values.whyJoin.trim().length < 15) {
-    errors.whyJoin = 'Share a sentence or two about why you want to join.';
+
+  if (values.educationalEmail.trim() && !EMAIL_REGEX.test(values.educationalEmail.trim())) {
+    errors.educationalEmail = 'Please enter a valid educational email address.';
   }
-  if (!values.consent) {
-    errors.consent =
-      'Please agree to be contacted about AWS Student Builder Group at Jahangirnagar University sessions and updates.';
+
+  if (!values.declarationAccepted) {
+    errors.declarationAccepted = 'You cannot continue without accepting this declaration.';
   }
+
+  if (!values.whyJoin.trim() || values.whyJoin.trim().length < 20) {
+    errors.whyJoin = 'Please share at least 20 characters about why you want to join.';
+  }
+
   return errors;
 }
 
@@ -95,40 +169,63 @@ export function Join() {
   const [serverError, setServerError] = useState('');
   const [submittedMessage, setSubmittedMessage] = useState('');
 
-  const handleChange = (field) => (event) => {
-    const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
-    setForm((prev) => ({ ...prev, [field]: value }));
+  const maxDob = useMemo(() => {
+    const yesterday = new Date(Date.now() - 86400000);
+    return yesterday.toISOString().split('T')[0];
+  }, []);
+
+  const clearFieldError = (field) => {
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
     if (serverError) setServerError('');
   };
 
-  const toggleInterest = (interest) => {
-    setForm((prev) => {
-      const exists = prev.interests.includes(interest);
-      const nextInterests = exists
-        ? prev.interests.filter((item) => item !== interest)
-        : [...prev.interests, interest];
-      return { ...prev, interests: nextInterests };
-    });
-    if (errors.interests) {
-      setErrors((prev) => ({ ...prev, interests: undefined }));
+  const handleChange = (field) => (event) => {
+    let value = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
+
+    if (field === 'fullName' && typeof value === 'string') {
+      value = value.toUpperCase();
+    } else if (field === 'registrationNumber' && typeof value === 'string') {
+      value = value.replace(/\D/g, '');
+    } else if (field === 'contactNumber' && typeof value === 'string') {
+      value = value.replace(/\D/g, '').slice(0, 11);
     }
+
+    setForm((prev) => ({ ...prev, [field]: value }));
+    clearFieldError(field);
+  };
+
+  const handleFullNameBlur = () => {
+    setForm((prev) => ({ ...prev, fullName: prev.fullName.trim().toUpperCase() }));
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const validationErrors = validateJoin(form);
+    const normalized = {
+      ...form,
+      fullName: form.fullName.trim().toUpperCase(),
+      registrationNumber: form.registrationNumber.trim(),
+      contactNumber: form.contactNumber.trim(),
+      personalEmail: form.personalEmail.trim(),
+      educationalEmail: form.educationalEmail.trim(),
+      whyJoin: form.whyJoin.trim(),
+    };
+
+    const validationErrors = validateJoin(normalized);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      const firstInvalid = FIELD_ORDER.find((item) => validationErrors[item.key]);
+      if (firstInvalid) {
+        document.getElementById(firstInvalid.id)?.focus();
+      }
       return;
     }
 
     setSubmitting(true);
     setServerError('');
     try {
-      const response = await postJoin(form);
+      const response = await postJoin(normalized);
       setSubmittedMessage(
         response.message || "You're on the list. We'll reach out with the next build session."
       );
@@ -137,6 +234,10 @@ export function Join() {
     } catch (err) {
       if (err.fields) {
         setErrors(err.fields);
+        const firstInvalid = FIELD_ORDER.find((item) => err.fields[item.key]);
+        if (firstInvalid) {
+          document.getElementById(firstInvalid.id)?.focus();
+        }
       }
       setServerError(err.message || 'Unable to submit application right now. Please email us directly.');
     } finally {
@@ -147,7 +248,7 @@ export function Join() {
   return (
     <>
       <Seo
-        title="Join Us"
+        title="Membership"
         description="Join the AWS Student Builder Group at Jahangirnagar University. Curious is enough."
         path="/join"
       />
@@ -157,7 +258,7 @@ export function Join() {
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
             as="h1"
-            kicker="Membership - AWS Student Builder Group at Jahangirnagar University"
+            kicker="Membership"
             title="Join the group."
             description="Curious is enough."
             dotColor="orange"
@@ -196,7 +297,7 @@ export function Join() {
                   Who can join
                 </h2>
                 <p className="mt-3 text-[15px] leading-[1.65] text-muted">
-                  Open to post-secondary students from every department at Jahangirnagar University as well as independent learners interested in cloud computing, AI, and building real projects. No prior AWS experience required.
+                  Open to current students from every department at Jahangirnagar University interested in cloud computing, AI, and building real projects. No prior AWS experience required.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-3 border-t border-line-soft pt-5">
@@ -216,14 +317,14 @@ export function Join() {
               </div>
             </div>
 
-            {/* Right column: Light --paper application form */}
+            {/* Right column: Light --paper Membership Form */}
             <div className="lg:col-span-7">
               <div className="border border-line bg-paper p-6 text-void md:p-10">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-void/70">
-                  Application
+                  Membership
                 </p>
                 <h2 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-void sm:text-[28px]">
-                  Tell us a bit about you
+                  Membership Form
                 </h2>
 
                 {submittedMessage ? (
@@ -273,108 +374,132 @@ export function Join() {
                       </div>
                     )}
 
+                    {/* 1. Full Name in Capital Letters */}
+                    <FormField
+                      id="join-full-name"
+                      label="Full Name in Capital Letters"
+                      required
+                      autoComplete="name"
+                      value={form.fullName}
+                      onChange={handleChange('fullName')}
+                      onBlur={handleFullNameBlur}
+                      error={errors.fullName}
+                      placeholder="YOUR FULL NAME IN CAPITALS"
+                    />
+
+                    {/* 2. Date of Birth & 4. Batch paired cleanly */}
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <FormField
-                        id="join-name"
-                        label="Full Name"
+                        id="join-dob"
+                        label="Date of Birth"
+                        type="date"
                         required
-                        autoComplete="name"
-                        value={form.name}
-                        onChange={handleChange('name')}
-                        error={errors.name}
-                        placeholder="Your full name"
+                        max={maxDob}
+                        value={form.dateOfBirth}
+                        onChange={handleChange('dateOfBirth')}
+                        error={errors.dateOfBirth}
                       />
                       <FormField
-                        id="join-email"
-                        label="Email"
-                        type="email"
+                        id="join-batch"
+                        label="Batch"
+                        type="select"
                         required
-                        autoComplete="email"
-                        value={form.email}
-                        onChange={handleChange('email')}
-                        error={errors.email}
-                        placeholder="you@example.com"
+                        value={form.batch}
+                        onChange={handleChange('batch')}
+                        error={errors.batch}
+                        options={BATCH_OPTIONS}
                       />
                     </div>
 
+                    {/* 3. Department/Institute */}
+                    <FormField
+                      id="join-department"
+                      label="Department/Institute"
+                      type="select"
+                      required
+                      value={form.department}
+                      onChange={handleChange('department')}
+                      error={errors.department}
+                      options={DEPARTMENT_OPTIONS}
+                    />
+
+                    {/* 5. Registration Number & 6. Contact Number */}
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <FormField
-                        id="join-student-id"
-                        label="Student ID"
+                        id="join-registration-number"
+                        label="Registration Number"
+                        type="text"
+                        inputMode="numeric"
                         required
-                        value={form.studentId}
-                        onChange={handleChange('studentId')}
-                        error={errors.studentId}
+                        value={form.registrationNumber}
+                        onChange={handleChange('registrationNumber')}
+                        error={errors.registrationNumber}
                         placeholder="e.g. 20220654321"
                       />
                       <FormField
-                        id="join-department"
-                        label="Department"
+                        id="join-contact-number"
+                        label="Contact Number"
+                        type="tel"
+                        inputMode="tel"
                         required
-                        value={form.department}
-                        onChange={handleChange('department')}
-                        error={errors.department}
-                        placeholder="e.g. CSE, IIT, Physics"
+                        autoComplete="tel"
+                        value={form.contactNumber}
+                        onChange={handleChange('contactNumber')}
+                        error={errors.contactNumber}
+                        placeholder="01612345678"
                       />
                     </div>
 
+                    {/* 7. Personal Email & 8. Educational Email */}
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <FormField
-                        id="join-year"
-                        label="Year / Batch"
-                        type="select"
+                        id="join-personal-email"
+                        label="Personal Email"
+                        type="email"
                         required
-                        value={form.year}
-                        onChange={handleChange('year')}
-                        error={errors.year}
-                        options={YEAR_OPTIONS}
+                        autoComplete="email"
+                        value={form.personalEmail}
+                        onChange={handleChange('personalEmail')}
+                        error={errors.personalEmail}
+                        placeholder="you@gmail.com"
                       />
                       <FormField
-                        id="join-experience"
-                        label="Experience Level"
-                        type="select"
-                        required
-                        value={form.experienceLevel}
-                        onChange={handleChange('experienceLevel')}
-                        error={errors.experienceLevel}
-                        options={EXPERIENCE_OPTIONS}
+                        id="join-educational-email"
+                        label="Educational Email"
+                        type="email"
+                        required={false}
+                        value={form.educationalEmail}
+                        onChange={handleChange('educationalEmail')}
+                        error={errors.educationalEmail}
+                        placeholder="you@juniv.edu (optional)"
                       />
                     </div>
 
-                    {/* Interests multi-select */}
-                    <fieldset className="space-y-2">
-                      <legend className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-void/80">
-                        Interests
-                        <span className="ml-1 text-[#C81E5A]" aria-hidden="true">*</span>
-                      </legend>
-                      <div className="flex flex-wrap gap-2">
-                        {INTEREST_OPTIONS.map((interest) => {
-                          const selected = form.interests.includes(interest);
-                          return (
-                            <button
-                              key={interest}
-                              type="button"
-                              aria-pressed={selected}
-                              onClick={() => toggleInterest(interest)}
-                              className={cn(
-                                'paper-input rounded-sharp border px-3 py-1.5 font-mono text-[11px] transition-colors',
-                                selected
-                                  ? 'border-void bg-void text-ivory'
-                                  : 'border-[#C6CFC8] bg-white text-void/85 hover:border-void'
-                              )}
-                            >
-                              {interest}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {errors.interests && (
-                        <p role="alert" className="font-mono text-[11px] font-medium text-[#C81E5A]">
-                          {errors.interests}
-                        </p>
-                      )}
-                    </fieldset>
+                    {/* 9. Declaration */}
+                    <div className="rounded-input border border-[#C6CFC8] bg-white p-4">
+                      <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-void/80">
+                        Declaration
+                        <span className="ml-1 text-[#C81E5A]" aria-hidden="true">
+                          *
+                        </span>
+                      </p>
+                      <p className="mb-3 text-[13px] leading-[1.6] text-void/85">
+                        I declare that everything stated in this form is true and correct to the best of my knowledge, and I am joining this club / giving my consent to join with full consciousness and understanding of the club&apos;s rules and risks.
+                      </p>
+                      <ConsentCheckbox
+                        id="join-declaration"
+                        checked={form.declarationAccepted}
+                        onChange={handleChange('declarationAccepted')}
+                        error={errors.declarationAccepted}
+                        required
+                      >
+                        <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-void">
+                          Accept
+                        </span>
+                      </ConsentCheckbox>
+                    </div>
 
+                    {/* 10. Why join */}
                     <FormField
                       id="join-why"
                       label="Why join AWS Student Builder Group at Jahangirnagar University?"
@@ -386,15 +511,6 @@ export function Join() {
                       error={errors.whyJoin}
                       placeholder="What are you curious about, or what would you like to build?"
                     />
-
-                    <ConsentCheckbox
-                      id="join-consent"
-                      checked={form.consent}
-                      onChange={handleChange('consent')}
-                      error={errors.consent}
-                    >
-                      I agree to be contacted by AWS Student Builder Group at Jahangirnagar University about build sessions, workshops, and community updates.
-                    </ConsentCheckbox>
 
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <Button

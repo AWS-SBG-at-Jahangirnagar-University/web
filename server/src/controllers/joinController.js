@@ -3,26 +3,30 @@ import { sendNotificationMail } from '../services/mailer.js';
 export const submitJoin = async (req, res, next) => {
   try {
     const {
-      name,
-      email,
-      studentId,
+      fullName,
+      dateOfBirth,
       department,
-      year,
-      interests,
-      experienceLevel,
+      batch,
+      registrationNumber,
+      contactNumber,
+      personalEmail,
+      educationalEmail,
+      declarationAccepted,
       whyJoin,
     } = req.validatedBody;
 
     const mailText = [
       'New Member Application — AWS Student Builder Group at Jahangirnagar University Website',
-      '-------------------------------------------',
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Student ID: ${studentId}`,
-      `Department: ${department}`,
-      `Year / Batch: ${year}`,
-      `Interests: ${interests.join(', ')}`,
-      `Experience Level: ${experienceLevel}`,
+      '---------------------------------------------------------------------------------------',
+      `Full Name: ${fullName}`,
+      `Date of Birth: ${dateOfBirth}`,
+      `Department/Institute: ${department}`,
+      `Batch: ${batch}`,
+      `Registration Number: ${registrationNumber}`,
+      `Contact Number: ${contactNumber}`,
+      `Personal Email: ${personalEmail}`,
+      `Educational Email: ${educationalEmail || 'N/A'}`,
+      `Declaration Accepted: ${declarationAccepted ? 'Yes' : 'No'}`,
       '',
       'Why join AWS Student Builder Group at Jahangirnagar University:',
       whyJoin,
@@ -30,10 +34,20 @@ export const submitJoin = async (req, res, next) => {
 
     const result = await sendNotificationMail({
       category: 'join',
-      subject: `[AWS Student Builder Group at Jahangirnagar University Join] Application from ${name} (${department})`,
-      replyTo: `${name} <${email}>`,
+      subject: `[AWS Student Builder Group at Jahangirnagar University Join] ${fullName} (${department})`,
+      replyTo: `${fullName} <${personalEmail}>`,
       text: mailText,
-      payload: { name, email, studentId, department, year, interests, experienceLevel },
+      payload: {
+        fullName,
+        dateOfBirth,
+        department,
+        batch,
+        registrationNumber,
+        contactNumber,
+        personalEmail,
+        educationalEmail: educationalEmail || null,
+        declarationAccepted,
+      },
     });
 
     return res.status(200).json({
