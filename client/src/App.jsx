@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { Preloader } from './components/Preloader';
+import { SocialIconSprite } from './components/SocialIconSprite';
 import { About } from './pages/About';
 import { Constitution } from './pages/Constitution';
 import { Contact } from './pages/Contact';
@@ -53,6 +54,7 @@ function AppShell() {
 
   return (
     <div className="flex min-h-screen flex-col bg-void text-ivory">
+      <SocialIconSprite />
       <ScrollToTop />
 
       {/* Skip link for keyboard accessibility */}

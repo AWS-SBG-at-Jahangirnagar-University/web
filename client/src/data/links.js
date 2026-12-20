@@ -6,6 +6,7 @@ export const links = {
   email: 'mailto:awssbgju@gmail.com',
   linkedin: 'https://www.linkedin.com/company/awssbgju',
   facebook: 'https://www.facebook.com/AWSsbgJU',
+  github: 'https://github.com/AWS-SBG-at-Jahangirnagar-University/',
   skillBuilder: 'https://skillbuilder.aws/',
   builderCenter: 'https://builder.aws.com/',
   aws: 'https://aws.amazon.com/',
@@ -32,11 +33,13 @@ export const footerColumns = {
     { label: 'Email', href: links.email },
     { label: 'LinkedIn', href: links.linkedin },
     { label: 'Facebook', href: links.facebook },
+    { label: 'GitHub', href: links.github },
   ],
   resources: [
     { label: 'AWS Skill Builder', href: links.skillBuilder },
     { label: 'AWS Builder Center', href: links.builderCenter },
     { label: 'AWS Official', href: links.aws },
+    { label: 'GitHub Org', href: links.github },
   ],
   document: [{ label: 'Constitution', to: '/constitution' }],
 };

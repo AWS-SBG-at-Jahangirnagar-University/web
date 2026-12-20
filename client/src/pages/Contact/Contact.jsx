@@ -12,72 +12,53 @@ const FULL_NAME = 'AWS Student Builder Group at Jahangirnagar University';
 const JU_MAPS_EMBED =
   'https://www.google.com/maps?q=Jahangirnagar+University,+Savar,+Dhaka&output=embed';
 
-/* Cloud Canopy line-icon style (1.5px stroke, no emoji) */
-function MailIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4 shrink-0 text-canopy-green"
-      aria-hidden="true"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="1" />
-      <path d="M3 7l9 6 9-6" />
-    </svg>
-  );
-}
-
-function MeetupIcon() {
-  return (
-    <svg aria-hidden="true" className="h-5 w-5 shrink-0">
-      <use href="#svgrepo-349450" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4 shrink-0 text-canopy-cyan"
-      aria-hidden="true"
-    >
-      <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
-      <path d="M8 10.5V16.5" />
-      <path d="M8 7.5v.01" />
-      <path d="M12 16.5v-3.5a2 2 0 014 0v3.5" />
-      <path d="M12 10.5v6" />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4 shrink-0 text-canopy-cyan"
-      aria-hidden="true"
-    >
-      <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
-      <path d="M15 8h-1.8a2.2 2.2 0 00-2.2 2.2V20.5" />
-      <path d="M9.5 13h5" />
-    </svg>
-  );
-}
+const CONNECT_CHANNELS = [
+  {
+    id: 'email',
+    label: 'Email',
+    value: links.emailAddress,
+    href: links.email,
+    symbolId: 'svgrepo-349378',
+    external: false,
+    ariaLabel: `Email — ${FULL_NAME}`,
+  },
+  {
+    id: 'meetup',
+    label: 'Meetup',
+    value: FULL_NAME,
+    href: links.meetup,
+    symbolId: 'svgrepo-349450',
+    external: true,
+    ariaLabel: `Meetup — ${FULL_NAME}`,
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    value: 'linkedin.com/company/awssbgju',
+    href: links.linkedin,
+    symbolId: 'svgrepo-448234',
+    external: true,
+    ariaLabel: `LinkedIn — ${FULL_NAME}`,
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    value: 'facebook.com/AWSsbgJU',
+    href: links.facebook,
+    symbolId: 'svgrepo-448224',
+    external: true,
+    ariaLabel: `Facebook — ${FULL_NAME}`,
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    value: 'AWS-SBG-at-Jahangirnagar-University',
+    href: links.github,
+    symbolId: 'svgrepo-439171',
+    external: true,
+    ariaLabel: `GitHub — ${FULL_NAME}`,
+  },
+];
 
 const INITIAL_FORM = {
   name: '',
@@ -156,23 +137,6 @@ export function Contact() {
         path="/contact"
       />
 
-      {/* Meetup SVG sprite (SuperTinyIcons / SVG Repo #349450, MIT) */}
-      <svg xmlns="http://www.w3.org/2000/svg" style={{ display: 'none' }}>
-        <symbol
-          xmlns="http://www.w3.org/2000/svg"
-          aria-label="Meetup"
-          role="img"
-          viewBox="0 0 512 512"
-          id="svgrepo-349450"
-        >
-          <rect width="512" height="512" rx="15%" fill="#ed1c40" />
-          <path
-            d="m335 138c6 1 21-16 54-7 57 17 11 98 4 113-10 19-53 101-13 109 18 4 46 0 42 26-3 27-65 13-77 7-52-22-39-77-14-118 10-21 45-70 23-78-14-5-29 34-34 45-6 12-44 86-52 98-20 32-57 16-49-11 11-35 56-116 29-120-14-2-21 14-25 23-8 16-38 102-53 134-19 40-99 23-85-37 5-23 34-113 40-129 12-30 24-69 70-70 13 0 33 15 47 20 14 4 24-24 50-26 32-2 31 20 43 21z"
-            fill="#ffffff"
-          />
-        </symbol>
-      </svg>
-
       <section className="border-b border-line bg-void">
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
@@ -200,63 +164,30 @@ export function Contact() {
                 </div>
 
                 <ul className="divide-y divide-line-soft">
-                  <li className="py-3.5 first:pt-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                      Email
-                    </p>
-                    <a
-                      href={links.email}
-                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
-                    >
-                      <MailIcon />
-                      <span>{links.emailAddress}</span>
-                    </a>
-                  </li>
-                  <li className="py-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                      Meetup
-                    </p>
-                    <a
-                      href={links.meetup}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
-                    >
-                      <MeetupIcon />
-                      <span>{FULL_NAME}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
-                    </a>
-                  </li>
-                  <li className="py-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                      LinkedIn
-                    </p>
-                    <a
-                      href={links.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
-                    >
-                      <LinkedInIcon />
-                      <span>linkedin.com/company/awssbgju</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
-                    </a>
-                  </li>
-                  <li className="py-3.5 last:pb-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                      Facebook
-                    </p>
-                    <a
-                      href={links.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
-                    >
-                      <FacebookIcon />
-                      <span>facebook.com/AWSsbgJU</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
-                    </a>
-                  </li>
+                  {CONNECT_CHANNELS.map((channel) => (
+                    <li key={channel.id} className="py-3.5 first:pt-0 last:pb-0">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {channel.label}
+                      </p>
+                      <a
+                        href={channel.href}
+                        target={channel.external ? '_blank' : undefined}
+                        rel={channel.external ? 'noopener noreferrer' : undefined}
+                        aria-label={channel.ariaLabel}
+                        className="mt-1 inline-flex items-center gap-2.5 text-[15px] text-ivory transition-colors hover:text-canopy-green"
+                      >
+                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">
+                          <svg aria-hidden="true" className="h-5 w-5 shrink-0">
+                            <use href={`#${channel.symbolId}`} />
+                          </svg>
+                        </span>
+                        <span className="break-words">{channel.value}</span>
+                        {channel.external && (
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
+                        )}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
