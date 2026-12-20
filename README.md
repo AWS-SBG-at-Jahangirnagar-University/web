@@ -1,6 +1,6 @@
-# AWS SBG JU — Website (Client–Server)
+# AWS Student Builder Group at Jahangirnagar University Website
 
-Production-ready, responsive, multi-page website for the **AWS Student Builder Group at Jahangirnagar University (AWS SBG JU)** built with the **Cloud Canopy** design system.
+Production-ready, responsive, multi-page website for the **AWS Student Builder Group at Jahangirnagar University** built with the **Cloud Canopy** design system.
 
 > *Where Nature Meets the Cloud.*  
 > Exploring the AWS Cloud and modern technologies ~ one project, one workshop, one commit at a time, together.
@@ -84,8 +84,8 @@ The Vite dev server runs on `http://localhost:5173` and proxies `/api` requests 
 
 ## Routes
 
-- `/` — Home (with session-only Cloud Canopy preloader & draggable hero tile field)
-- `/events` — Events directory with filters, featured card, skeletons & empty state
+- `/` — Home (with session-only Cloud Canopy preloader & physics-enabled hero tile field)
+- `/events` — Events directory (Coming Soon announcement for the inaugural session)
 - `/team` — Organizing Team & Advisors (empty placeholder state ready for data)
 - `/about` — Mission, community overview, and principles
 - `/contact` — Contact details and light-paper inquiry form
