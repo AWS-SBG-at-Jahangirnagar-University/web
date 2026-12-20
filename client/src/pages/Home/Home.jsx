@@ -7,7 +7,8 @@ import { CanopyField } from './CanopyField';
 import {
   brandCopy,
   globalCommunityCopy,
-  heroMetrics,
+  introStatementLead,
+  introStatementRest,
   welcomeParagraphs,
   whatWeDo,
 } from '../../data/content';
@@ -53,28 +54,13 @@ export function Home({ preloaderDone = true }) {
           </div>
         </div>
 
-        {/* Metrics strip */}
+        {/* Intro statement block */}
         <div className="border-t border-line bg-forest">
-          <div className="canopy-container">
-            <dl className="grid grid-cols-2 divide-line sm:grid-cols-4 sm:divide-x">
-              {heroMetrics.map((metric, idx) => (
-                <div
-                  key={metric.value}
-                  className={cn(
-                    'px-4 py-6 first:pl-0 sm:px-6',
-                    idx >= 2 && 'border-t border-line sm:border-t-0',
-                    idx % 2 === 1 && 'border-l border-line sm:border-l-0'
-                  )}
-                >
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                    {metric.label}
-                  </dt>
-                  <dd className="mt-1.5 text-[24px] font-semibold tracking-[-0.025em] text-ivory md:text-[28px]">
-                    {metric.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <div className="canopy-container py-9 md:py-14 lg:py-16">
+            <p className="max-w-[900px] text-left text-[17px] leading-[1.8] text-muted md:text-[19px] md:leading-[1.8]">
+              <span className="text-ivory">{introStatementLead}</span>
+              {introStatementRest}
+            </p>
           </div>
         </div>
       </section>

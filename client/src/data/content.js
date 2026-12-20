@@ -53,12 +53,9 @@ export const whatWeDo = [
 export const globalCommunityCopy =
   'AWS Student Builder Groups (formerly AWS Cloud Clubs) are vibrant, student-led communities where post-secondary students and independent learners come together to explore, create, and innovate with AWS. Today, the community spans 600+ colleges and universities across 63 countries.';
 
-export const heroMetrics = [
-  { value: '600+', label: 'colleges' },
-  { value: '63', label: 'countries' },
-  { value: 'student-led', label: 'community' },
-  { value: 'hands-on', label: 'by default' },
-];
+export const introStatementLead = 'AWS Student Builder Group at Jahangirnagar University';
+export const introStatementRest =
+  ' is a student-led, student-driven user group focused on learning about the Cloud via AWS technologies. The goal of this club is to teach students about the AWS Cloud and its various use cases, including those related to security, AI, business analytics, business transformation, etc.';
 
 export const principles = [
   {
