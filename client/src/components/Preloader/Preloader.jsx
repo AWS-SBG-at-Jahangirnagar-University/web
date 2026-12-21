@@ -65,7 +65,7 @@ export function Preloader({ onComplete }) {
             </div>
             <div className="preloader-tile-right flex h-12 w-12 items-center justify-center">
               <img
-                src="/assets/aws-sbg.png"
+                src="/aws-sbg.png"
                 alt="AWS Student Builder Group at Jahangirnagar University"
                 className="h-12 w-12 object-contain"
               />
@@ -90,7 +90,7 @@ export function Preloader({ onComplete }) {
           {/* Desktop right tile: aws-sbg.png (no white border, no background box) */}
           <div className="preloader-tile-right hidden h-16 w-16 shrink-0 items-center justify-center md:flex">
             <img
-              src="/assets/aws-sbg.png"
+              src="/aws-sbg.png"
               alt="AWS Student Builder Group at Jahangirnagar University"
               className="h-16 w-16 object-contain"
             />

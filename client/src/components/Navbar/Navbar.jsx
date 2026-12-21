@@ -53,7 +53,7 @@ export function Navbar() {
             </span>
           </span>
           <img
-            src="/assets/aws-sbg.png"
+            src="/aws-sbg.png"
             alt=""
             width="32"
             height="32"
