@@ -43,5 +43,9 @@ export const footerColumns = {
     { label: 'GitHub Org', href: links.github },
     { label: 'Jahangirnagar University', href: links.ju },
   ],
-  document: [{ label: 'Constitution', to: '/constitution' }],
+  document: [
+    { label: 'Constitution', to: '/constitution' },
+    { label: 'Terms and Conditions', to: '/terms' },
+    { label: 'Privacy Policy', to: '/privacy' },
+  ],
 };

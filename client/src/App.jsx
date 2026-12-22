@@ -10,7 +10,9 @@ import { Contact } from './pages/Contact';
 import { Events } from './pages/Events';
 import { Home } from './pages/Home';
 import { Join } from './pages/Join';
+import { Privacy } from './pages/Privacy';
 import { Team } from './pages/Team';
+import { Terms } from './pages/Terms';
 
 const PRELOADER_SESSION_KEY = 'awssbgju_preloader_seen';
 
@@ -80,6 +82,8 @@ function AppShell() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/join" element={<Join />} />
           <Route path="/constitution" element={<Constitution />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<Home preloaderDone={!showPreloader} />} />
         </Routes>
       </main>

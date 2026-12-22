@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import { Linkedin, Mail } from 'lucide-react';
 import { CanopyTile } from '../CanopyTile';
+import { cn } from '../../lib/cn';
 
-export function TeamCard({ member }) {
+export function TeamCard({ member, featured = false }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
   const initials = (member.name || 'SB')
     .split(' ')
     .slice(0, 2)
@@ -9,15 +13,30 @@ export function TeamCard({ member }) {
     .join('')
     .toUpperCase();
 
+  const hasLinks = Boolean(member.linkedin || member.email);
+  const showImage = Boolean(member.image) && !imgFailed;
+
   return (
-    <article className="flex h-full flex-col justify-between border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-canopy-green/50">
-      <div>
-        <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-sharp border border-line bg-surface-2">
-          {member.image ? (
+    <article
+      className={cn(
+        'group flex h-full flex-col justify-between border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-canopy-green/50',
+        featured && 'md:grid md:grid-cols-12 md:items-center md:gap-8 md:p-8'
+      )}
+    >
+      <div className={cn(featured && 'md:col-span-5')}>
+        <div
+          className={cn(
+            'relative w-full overflow-hidden rounded-sharp border border-line bg-surface-2',
+            featured ? 'aspect-[4/4] md:mb-0 mb-5' : 'mb-5 aspect-[4/3]'
+          )}
+        >
+          {showImage ? (
             <img
               src={member.image}
-              alt={member.name}
-              className="h-full w-full object-cover grayscale contrast-110 transition-all duration-300 hover:grayscale-0"
+              alt={`${member.name} — ${member.role}`}
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-cover object-top grayscale contrast-110 transition-all duration-300 group-hover:grayscale-0"
+              loading={featured ? 'eager' : 'lazy'}
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-[#0D1A14]">
@@ -26,53 +45,59 @@ export function TeamCard({ member }) {
               </span>
             </div>
           )}
-          <span
-            className="absolute right-3 top-3"
-            aria-hidden="true"
-          >
-            <CanopyTile index={member.tile || 6} size={28} />
+          <span className="absolute right-3 top-3" aria-hidden="true">
+            <CanopyTile index={member.tile || 6} size={featured ? 32 : 28} />
           </span>
         </div>
-
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-canopy-green">
-          {member.role}
-        </p>
-        <h3 className="mt-1.5 text-[20px] font-semibold tracking-[-0.02em] text-ivory">
-          {member.name}
-        </h3>
-        {member.focus && (
-          <p className="mt-2 text-[14px] leading-[1.6] text-muted">
-            {member.focus}
-          </p>
-        )}
       </div>
 
-      {(member.linkedin || member.email) && (
-        <div className="mt-5 flex items-center gap-4 border-t border-line-soft pt-4">
-          {member.linkedin && (
-            <a
-              href={member.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-ivory"
-              aria-label={`${member.name} on LinkedIn`}
-            >
-              <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
-          )}
-          {member.email && (
-            <a
-              href={member.email.startsWith('mailto:') ? member.email : `mailto:${member.email}`}
-              className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-ivory"
-              aria-label={`Email ${member.name}`}
-            >
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Email</span>
-            </a>
+      <div className={cn('flex flex-1 flex-col justify-between', featured && 'md:col-span-7')}>
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-canopy-green">
+            {member.role}
+          </p>
+          <h3
+            className={cn(
+              'mt-1.5 font-semibold tracking-[-0.02em] text-ivory',
+              featured ? 'text-[26px] sm:text-[32px]' : 'text-[20px]'
+            )}
+          >
+            {member.name}
+          </h3>
+          {member.focus && (
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-muted">
+              {member.focus}
+            </p>
           )}
         </div>
-      )}
+
+        {hasLinks && (
+          <div className="mt-5 flex items-center gap-4 border-t border-line-soft pt-4">
+            {member.linkedin && (
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-ivory"
+                aria-label={`${member.name} on LinkedIn`}
+              >
+                <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+            )}
+            {member.email && (
+              <a
+                href={member.email.startsWith('mailto:') ? member.email : `mailto:${member.email}`}
+                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-ivory"
+                aria-label={`Email ${member.name}`}
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Email</span>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
     </article>
   );
 }

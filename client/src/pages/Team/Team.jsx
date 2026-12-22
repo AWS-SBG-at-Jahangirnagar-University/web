@@ -8,6 +8,9 @@ import { advisors } from '../../data/advisors';
 import { team } from '../../data/team';
 
 export function Team() {
+  const leader = team.find((member) => member.featured) || team[0] || null;
+  const members = leader ? team.filter((member) => member !== leader) : [];
+
   return (
     <>
       <Seo
@@ -30,7 +33,7 @@ export function Team() {
         </div>
       </section>
 
-      {/* ADVISORS SECTION (always rendered ABOVE team grid) */}
+      {/* ADVISORS SECTION (empty placeholder, always rendered ABOVE team grid) */}
       <section className="border-b border-line bg-forest">
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
@@ -42,7 +45,7 @@ export function Team() {
           {advisors.length > 0 ? (
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
               {advisors.map((advisor) => (
-                <AdvisorCard key={advisor.id} advisor={advisor} />
+                <AdvisorCard key={advisor.id || advisor.name} advisor={advisor} />
               ))}
             </div>
           ) : (
@@ -64,45 +67,47 @@ export function Team() {
       </section>
 
       {/* ORGANIZING TEAM SECTION */}
-      <section className="bg-void">
+      <section className="border-b border-line bg-void">
         <div className="canopy-container py-14 md:py-20">
           <SectionHeading
-            kicker="Team - Coming Soon"
-            title="Organizing Team"
+            kicker="Organizing Team"
+            title="Student Leads"
             dotColor="green"
           />
 
-          {team.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {team.map((member) => (
-                <TeamCard key={member.id} member={member} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 border border-line bg-surface p-8 md:p-14">
-              <div className="max-w-xl">
-                <div className="mb-6 flex items-center gap-3">
-                  <CanopyTile index={6} size={40} />
-                  <CanopyTile index={8} size={40} />
-                </div>
-                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
-                  TEAM - COMING SOON
-                </p>
-                <h2 className="mt-3 text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-ivory sm:text-[36px]">
-                  The organizing team is being assembled.
-                </h2>
-                <p className="mt-4 text-[16px] leading-[1.65] text-muted">
-                  Meet the student builders and faculty advisors behind AWS Student Builder Group at Jahangirnagar University soon.
-                </p>
-                <div className="mt-8">
-                  <Button to="/join" variant="primary">
-                    <span>Join the team</span>
-                    <span aria-hidden="true">↗</span>
-                  </Button>
-                </div>
-              </div>
+          {leader && (
+            <div className="mt-10">
+              <TeamCard member={leader} featured />
             </div>
           )}
+
+          {members.length > 0 && (
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {members.map((member) => (
+                <TeamCard key={member.name} member={member} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* JOIN THE TEAM CTA */}
+      <section className="bg-forest">
+        <div className="canopy-container py-14 md:py-20">
+          <div className="flex flex-col justify-between gap-6 border border-line bg-surface p-8 sm:flex-row sm:items-center md:p-10">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-canopy-green">
+                Get Involved
+              </p>
+              <h2 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-ivory sm:text-[28px]">
+                Want to build and organize with us?
+              </h2>
+            </div>
+            <Button to="/join" variant="primary">
+              <span>Join the team</span>
+              <span aria-hidden="true">↗</span>
+            </Button>
+          </div>
         </div>
       </section>
     </>
