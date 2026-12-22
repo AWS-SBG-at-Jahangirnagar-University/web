@@ -23,11 +23,11 @@ export function TeamCard({ member, featured = false }) {
         featured && 'md:grid md:grid-cols-12 md:items-center md:gap-8 md:p-8'
       )}
     >
-      <div className={cn(featured && 'md:col-span-5')}>
+      <div className={cn(featured && 'md:col-span-4')}>
         <div
           className={cn(
             'relative w-full overflow-hidden rounded-sharp border border-line bg-surface-2',
-            featured ? 'aspect-[4/4] md:mb-0 mb-5' : 'mb-5 aspect-[4/3]'
+            featured ? 'aspect-[3/4] mb-5 md:mb-0' : 'mb-5 aspect-[3/4]'
           )}
         >
           {showImage ? (
@@ -35,7 +35,7 @@ export function TeamCard({ member, featured = false }) {
               src={member.image}
               alt={`${member.name} — ${member.role}`}
               onError={() => setImgFailed(true)}
-              className="h-full w-full object-cover object-top grayscale contrast-110 transition-all duration-300 group-hover:grayscale-0"
+              className="h-full w-full object-cover object-center grayscale contrast-110 transition-all duration-300 group-hover:grayscale-0"
               loading={featured ? 'eager' : 'lazy'}
             />
           ) : (
@@ -51,7 +51,7 @@ export function TeamCard({ member, featured = false }) {
         </div>
       </div>
 
-      <div className={cn('flex flex-1 flex-col justify-between', featured && 'md:col-span-7')}>
+      <div className={cn('flex flex-1 flex-col justify-between', featured && 'md:col-span-8')}>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-canopy-green">
             {member.role}
