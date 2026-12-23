@@ -1,7 +1,8 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
-import { env, isSmtpConfigured } from './config/env.js';
+import { env, isDbConfigured, isSmtpConfigured } from './config/env.js';
+import { checkDbHealth } from './db/pool.js';
 import { apiRateLimit } from './middleware/rateLimit.js';
 import contactRouter from './routes/contact.js';
 import joinRouter from './routes/join.js';
@@ -33,10 +34,12 @@ app.use(
 app.use(express.json({ limit: '100kb' }));
 app.use('/api', apiRateLimit);
 
-app.get('/api/health', (_req, res) => {
-  res.status(200).json({
-    ok: true,
+app.get('/api/health', async (_req, res) => {
+  const database = await checkDbHealth();
+  res.status(database.configured && !database.connected ? 503 : 200).json({
+    ok: !database.configured || database.connected,
     service: 'awssbgju-server',
+    database,
     smtpConfigured: isSmtpConfigured,
     timestamp: new Date().toISOString(),
   });
@@ -63,8 +66,8 @@ app.use((err, _req, res, _next) => {
 
 app.listen(env.port, () => {
   console.info(
-    `[awssbgju-server] listening on http://localhost:${env.port} (SMTP: ${
-      isSmtpConfigured ? 'configured' : 'graceful fallback / log mode'
-    })`
+    `[awssbgju-server] listening on http://localhost:${env.port} (DB: ${
+      isDbConfigured ? 'Lakebase Postgres' : 'not configured'
+    }, SMTP: ${isSmtpConfigured ? 'configured' : 'graceful fallback / log mode'})`
   );
 });
