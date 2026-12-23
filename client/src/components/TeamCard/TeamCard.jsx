@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Linkedin, Mail } from 'lucide-react';
 import { CanopyTile } from '../CanopyTile';
 import { cn } from '../../lib/cn';
 
@@ -13,7 +12,7 @@ export function TeamCard({ member, featured = false }) {
     .join('')
     .toUpperCase();
 
-  const hasLinks = Boolean(member.linkedin || member.email);
+  const hasSocialLinks = Boolean(member.github || member.linkedin);
   const showImage = Boolean(member.image) && !imgFailed;
 
   return (
@@ -64,39 +63,47 @@ export function TeamCard({ member, featured = false }) {
           >
             {member.name}
           </h3>
+
+          {hasSocialLinks && (
+            <div
+              className="mt-3.5 flex items-center gap-2.5"
+              aria-label={`${member.name} social links`}
+            >
+              {member.github && (
+                <a
+                  href={member.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`GitHub — ${member.name}`}
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sharp border border-line bg-transparent transition-colors duration-200 hover:border-canopy-green"
+                >
+                  <svg aria-hidden="true" width="18" height="18" focusable="false">
+                    <use href="#svgrepo-439171" />
+                  </svg>
+                </a>
+              )}
+              {member.linkedin && (
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`LinkedIn — ${member.name}`}
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sharp border border-line bg-transparent transition-colors duration-200 hover:border-canopy-cyan"
+                >
+                  <svg aria-hidden="true" width="18" height="18" focusable="false">
+                    <use href="#svgrepo-448234" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          )}
+
           {member.focus && (
-            <p className="mt-2.5 text-[14px] leading-[1.6] text-muted">
+            <p className="mt-3 text-[14px] leading-[1.6] text-muted">
               {member.focus}
             </p>
           )}
         </div>
-
-        {hasLinks && (
-          <div className="mt-5 flex items-center gap-4 border-t border-line-soft pt-4">
-            {member.linkedin && (
-              <a
-                href={member.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-ivory"
-                aria-label={`${member.name} on LinkedIn`}
-              >
-                <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>LinkedIn</span>
-              </a>
-            )}
-            {member.email && (
-              <a
-                href={member.email.startsWith('mailto:') ? member.email : `mailto:${member.email}`}
-                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-ivory"
-                aria-label={`Email ${member.name}`}
-              >
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Email</span>
-              </a>
-            )}
-          </div>
-        )}
       </div>
     </article>
   );
